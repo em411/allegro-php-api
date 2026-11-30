@@ -65,6 +65,7 @@ class MeResponse implements AdditionalPropertiesInterface
      * User's features list:
      *  - `SUPER_SELLER` - Super Seller ("Super Sprzedawca") information.
      *  - `ONE_FULFILLMENT` - Seller uses the fulfillment service provided by Allegro.
+     *  - `BRAND_PROTECTION_CONDITIONS_ACCEPTED` - Seller accepted [Brands Protection Conditions](https://help.allegro.com/en/sell/a/how-we-care-about-brand-protection-on-allegro-PgzexveO1T4).
      *
      * @var list<string>|null
      */
@@ -200,6 +201,7 @@ class MeResponse implements AdditionalPropertiesInterface
      * User's features list:
      *  - `SUPER_SELLER` - Super Seller ("Super Sprzedawca") information.
      *  - `ONE_FULFILLMENT` - Seller uses the fulfillment service provided by Allegro.
+     *  - `BRAND_PROTECTION_CONDITIONS_ACCEPTED` - Seller accepted [Brands Protection Conditions](https://help.allegro.com/en/sell/a/how-we-care-about-brand-protection-on-allegro-PgzexveO1T4).
      *
      * @return list<string>|null
      */
@@ -212,6 +214,7 @@ class MeResponse implements AdditionalPropertiesInterface
      * User's features list:
      * - `SUPER_SELLER` - Super Seller ("Super Sprzedawca") information.
      * - `ONE_FULFILLMENT` - Seller uses the fulfillment service provided by Allegro.
+     * - `BRAND_PROTECTION_CONDITIONS_ACCEPTED` - Seller accepted [Brands Protection Conditions](https://help.allegro.com/en/sell/a/how-we-care-about-brand-protection-on-allegro-PgzexveO1T4).
      *
      * @param list<string>|null $features
      */
