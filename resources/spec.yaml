@@ -11914,6 +11914,7 @@ paths:
                             status: DISPUTE_ONGOING
                             statusDueDate: null
                             returnRequired: null
+                            isFreeReturnAvailable: false
                             chatActive: true
                           chat:
                             lastMessage:
@@ -11955,6 +11956,7 @@ paths:
                             status: CLAIM_SUBMITTED
                             statusDueDate: "2025-06-24T12:12:12.019Z"
                             returnRequired: true
+                            isFreeReturnAvailable: true
                             chatActive: true
                           chat:
                             lastMessage:
@@ -12056,6 +12058,7 @@ paths:
                       status: DISPUTE_ONGOING
                       statusDueDate: null
                       returnRequired: null
+                      isFreeReturnAvailable: false
                       chatActive: true
                     chat:
                       lastMessage:
@@ -12100,6 +12103,7 @@ paths:
                       status: CLAIM_SUBMITTED
                       statusDueDate: "2025-06-24T12:12:12.019Z"
                       returnRequired: false
+                      isFreeReturnAvailable: true
                       chatActive: true
                     chat:
                       lastMessage:
@@ -31768,6 +31772,7 @@ components:
             - RETURN_REQUIRED_SELLER_LABEL
             - RETURN_REQUIRED_CUSTOM
             - RETURN_NOT_REQUIRED
+            - RETURN_ALLEGRO_FREE_RETURN
           example: 'REGULAR'
           description: Type of message, `END_REQUEST` is only allowed for disputes while return-related types are only allowed for claims.
       required:
@@ -41316,6 +41321,10 @@ components:
           type: boolean
           nullable: true
           description: "Return decision made by the seller. For claims `true` means return was specified to be required, `false` means return is not required, and `null` means the seller haven't made a decision yet. For disputes it's always `null`."
+        isFreeReturnAvailable:
+          type: boolean
+          default: false
+          description: "Indicates whether a free return label paid for by Allegro is available for this issue."
         chatActive:
           type: boolean
           example: true

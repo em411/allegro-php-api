@@ -55,6 +55,9 @@ class PostPurchaseIssueStateNormalizer implements DenormalizerInterface, Normali
         if (\array_key_exists('returnRequired', $data) && \is_int($data['returnRequired'])) {
             $data['returnRequired'] = (bool) $data['returnRequired'];
         }
+        if (\array_key_exists('isFreeReturnAvailable', $data) && \is_int($data['isFreeReturnAvailable'])) {
+            $data['isFreeReturnAvailable'] = (bool) $data['isFreeReturnAvailable'];
+        }
         if (\array_key_exists('chatActive', $data) && \is_int($data['chatActive'])) {
             $data['chatActive'] = (bool) $data['chatActive'];
         }
@@ -91,6 +94,13 @@ class PostPurchaseIssueStateNormalizer implements DenormalizerInterface, Normali
             $object->setReturnRequired(null);
             unset($data['returnRequired']);
         }
+        if (\array_key_exists('isFreeReturnAvailable', $data) && null !== $data['isFreeReturnAvailable']) {
+            $object->setIsFreeReturnAvailable($data['isFreeReturnAvailable']);
+            unset($data['isFreeReturnAvailable']);
+        } elseif (\array_key_exists('isFreeReturnAvailable', $data) && null === $data['isFreeReturnAvailable']) {
+            $object->setIsFreeReturnAvailable(null);
+            unset($data['isFreeReturnAvailable']);
+        }
         if (\array_key_exists('chatActive', $data) && null !== $data['chatActive']) {
             $object->setChatActive($data['chatActive']);
             unset($data['chatActive']);
@@ -118,6 +128,9 @@ class PostPurchaseIssueStateNormalizer implements DenormalizerInterface, Normali
         }
         if ($data->isInitialized('returnRequired') && null !== $data->getReturnRequired()) {
             $dataArray['returnRequired'] = $data->getReturnRequired();
+        }
+        if ($data->isInitialized('isFreeReturnAvailable') && null !== $data->getIsFreeReturnAvailable()) {
+            $dataArray['isFreeReturnAvailable'] = $data->getIsFreeReturnAvailable();
         }
         if ($data->isInitialized('chatActive') && null !== $data->getChatActive()) {
             $dataArray['chatActive'] = $data->getChatActive();

@@ -40,6 +40,12 @@ class PostPurchaseIssueState implements AdditionalPropertiesInterface
      */
     protected $returnRequired;
     /**
+     * Indicates whether a free return label paid for by Allegro is available for this issue.
+     *
+     * @var bool|null
+     */
+    protected $isFreeReturnAvailable = false;
+    /**
      * Indicates whether it is currently possible to send new messages within this post-purchase issue.
      *   true – Sending of new messages for this issue is active (allowed).
      *   false – Sending of new messages for this issue is inactive (not allowed).
@@ -105,6 +111,25 @@ class PostPurchaseIssueState implements AdditionalPropertiesInterface
     }
 
     /**
+     * Indicates whether a free return label paid for by Allegro is available for this issue.
+     */
+    public function getIsFreeReturnAvailable(): ?bool
+    {
+        return $this->isFreeReturnAvailable;
+    }
+
+    /**
+     * Indicates whether a free return label paid for by Allegro is available for this issue.
+     */
+    public function setIsFreeReturnAvailable(?bool $isFreeReturnAvailable): self
+    {
+        $this->initialized['isFreeReturnAvailable'] = true;
+        $this->isFreeReturnAvailable = $isFreeReturnAvailable;
+
+        return $this;
+    }
+
+    /**
      * Indicates whether it is currently possible to send new messages within this post-purchase issue.
      *   true – Sending of new messages for this issue is active (allowed).
      *   false – Sending of new messages for this issue is inactive (not allowed).
@@ -129,6 +154,6 @@ class PostPurchaseIssueState implements AdditionalPropertiesInterface
 
     public function definedProperties(): array
     {
-        return ['status' => ['status', 'getStatus', 'setStatus'], 'statusDueDate' => ['statusDueDate', 'getStatusDueDate', 'setStatusDueDate'], 'returnRequired' => ['returnRequired', 'getReturnRequired', 'setReturnRequired'], 'chatActive' => ['chatActive', 'getChatActive', 'setChatActive']];
+        return ['status' => ['status', 'getStatus', 'setStatus'], 'statusDueDate' => ['statusDueDate', 'getStatusDueDate', 'setStatusDueDate'], 'returnRequired' => ['returnRequired', 'getReturnRequired', 'setReturnRequired'], 'isFreeReturnAvailable' => ['isFreeReturnAvailable', 'getIsFreeReturnAvailable', 'setIsFreeReturnAvailable'], 'chatActive' => ['chatActive', 'getChatActive', 'setChatActive']];
     }
 }
