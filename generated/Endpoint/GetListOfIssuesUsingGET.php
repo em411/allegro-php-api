@@ -94,6 +94,7 @@ class GetListOfIssuesUsingGET extends \Em411\Allegro\Api\Runtime\Client\BaseEndp
     /**
      * @return \Em411\Allegro\Api\Model\PostPurchaseIssueListResponse|null
      *
+     * @throws \Em411\Allegro\Api\Exception\GetListOfIssuesUsingGETBadRequestException
      * @throws \Em411\Allegro\Api\Exception\GetListOfIssuesUsingGETUnauthorizedException
      * @throws \Em411\Allegro\Api\Exception\GetListOfIssuesUsingGETNotFoundException
      * @throws \Em411\Allegro\Api\Exception\GetListOfIssuesUsingGETUnprocessableEntityException
@@ -104,6 +105,9 @@ class GetListOfIssuesUsingGET extends \Em411\Allegro\Api\Runtime\Client\BaseEndp
         $body = (string) $response->getBody();
         if ((null === $contentType) === false && (200 === $status && false !== stripos(strtolower($contentType), 'application/vnd.allegro.beta.v1+json'))) {
             return $serializer->deserialize($body, 'Em411\Allegro\Api\Model\PostPurchaseIssueListResponse', 'json');
+        }
+        if (400 === $status) {
+            throw new \Em411\Allegro\Api\Exception\GetListOfIssuesUsingGETBadRequestException($response);
         }
         if (401 === $status) {
             throw new \Em411\Allegro\Api\Exception\GetListOfIssuesUsingGETUnauthorizedException($response);

@@ -3210,6 +3210,7 @@ class Client extends Runtime\Client\Client
      *
      * @return ($fetch is 'object' ? Model\PostPurchaseIssueListResponse|null : \Psr\Http\Message\ResponseInterface)
      *
+     * @throws Exception\GetListOfIssuesUsingGETBadRequestException
      * @throws Exception\GetListOfIssuesUsingGETUnauthorizedException
      * @throws Exception\GetListOfIssuesUsingGETNotFoundException
      * @throws Exception\GetListOfIssuesUsingGETUnprocessableEntityException
@@ -3230,6 +3231,7 @@ class Client extends Runtime\Client\Client
      *
      * @return ($fetch is 'object' ? Model\PostPurchaseIssue|null : \Psr\Http\Message\ResponseInterface)
      *
+     * @throws Exception\GetIssueUsingGETBadRequestException
      * @throws Exception\GetIssueUsingGETUnauthorizedException
      * @throws Exception\GetIssueUsingGETForbiddenException
      * @throws Exception\GetIssueUsingGETNotFoundException

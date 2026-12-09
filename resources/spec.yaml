@@ -11991,6 +11991,8 @@ paths:
                           attachments:
                             - fileName: broken.png
                               url: "https://api.allegro.pl/sale/issues/attachments/eeed0007-4404-4176-a1eb-11d26f056c0d"
+        '400':
+          description: Bad Request
         '401':
           description: Unauthorized
         '404':
@@ -12139,6 +12141,8 @@ paths:
                       - fileName: broken.png
                         url: "https://api.allegro.pl/sale/issues/attachments/eeed0007-4404-4176-a1eb-11d26f056c0d"
 
+        '400':
+          description: Bad Request
         '401':
           description: Unauthorized
         '403':
