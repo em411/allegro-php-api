@@ -3365,9 +3365,8 @@ paths:
       summary:
         Create new flexible bundle
       description: >-
-        You can create flexible bundle using this resource.
-        <br>
-        Requirements:
+        <p>You can create flexible bundle using this resource.</p>
+        <p>Requirements:</p>
         <ul>
         <li> there are max 6 slots in bundle;</li>
         <li> order value for each slot must be unique (ranging from 0 to 5);</li>
@@ -3695,19 +3694,13 @@ paths:
         - Flexible bundles
       summary: List seller's flexible bundles
       description: >-
-        You can fetch page of seller's flexible bundles using this endpoint.
-
-        <br>
-        Paging:
-        <br>
-        To move to next page, specify `page.id` parameter with value obtained in response from previous request.
-        Number of offer bundles on single page can be specified using `limit` parameter.
-
-        <br>
-        Filtering:
-        <br>
-        Offer bundles can be filtered to bundles which contain offer specified in `offer.id` parameter.
-        Read more: <a href="../../tutorials/jak-zarzadzac-rabatami-promocjami-yPya2mj6zUP#pobierz-liste-zestawow-elastycznych" target="_blank">PL</a> / <a href="../../tutorials/how-to-manage-rebates-and-promotions-g05avdL0vT4#list-seller-s-flexible-bundles" target="_blank">EN</a>.
+        <p>You can fetch page of seller's flexible bundles using this endpoint.</p>
+        <p>Paging:</p>
+        <p>To move to next page, specify `page.id` parameter with value obtained in response from previous request.
+        Number of offer bundles on single page can be specified using `limit` parameter.</p>
+        <p>Filtering:</p>
+        <p>Offer bundles can be filtered to bundles which contain offer specified in `offer.id` parameter.</p>
+        <p>Read more: <a href="../../tutorials/jak-zarzadzac-rabatami-promocjami-yPya2mj6zUP#pobierz-liste-zestawow-elastycznych" target="_blank">PL</a> / <a href="../../tutorials/how-to-manage-rebates-and-promotions-g05avdL0vT4#list-seller-s-flexible-bundles" target="_blank">EN</a>.</p>
 
       operationId: listSellersFlexibleBundlesUsingGET
       parameters:
@@ -4042,10 +4035,8 @@ paths:
       summary:
         Updates flexible bundle
       description: >-
-        You can update flexible bundle using this resource.
-
-        <br>
-        Requirements:
+        <p>You can update flexible bundle using this resource.</p>
+        <p>Requirements:</p>
         <ul>
         <li> there are max 6 slots in bundle;</li>
         <li> order value for each slot must be unique (ranging from 0 to 5);</li>
