@@ -24,7 +24,7 @@ class AllegroMarketplaces implements AdditionalPropertiesInterface
      */
     protected $initialized = [];
     /**
-     * List of marketplaces in allegro.
+     * List of marketplaces on Allegro.
      *
      * @var list<MarketplaceItem>|null
      */
@@ -36,7 +36,7 @@ class AllegroMarketplaces implements AdditionalPropertiesInterface
     }
 
     /**
-     * List of marketplaces in allegro.
+     * List of marketplaces on Allegro.
      *
      * @return list<MarketplaceItem>|null
      */
@@ -46,7 +46,7 @@ class AllegroMarketplaces implements AdditionalPropertiesInterface
     }
 
     /**
-     * List of marketplaces in allegro.
+     * List of marketplaces on Allegro.
      *
      * @param list<MarketplaceItem>|null $marketplaces
      */
