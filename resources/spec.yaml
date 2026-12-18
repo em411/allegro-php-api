@@ -32217,6 +32217,7 @@ components:
             - UNRESOLVED
             - ACCEPTED
             - REJECTED
+          type: string
           description: Verification resolution type.
           example: 'ACCEPTED'
       description: Name proposal status.
@@ -32240,6 +32241,7 @@ components:
             - UNRESOLVED
             - ACCEPTED
             - REJECTED
+          type: string
           description: Verification resolution type.
           example: 'ACCEPTED'
       description: Name proposal status.
@@ -32276,6 +32278,7 @@ components:
             - UNRESOLVED
             - ACCEPTED
             - REJECTED
+          type: string
           description: Verification resolution type.
           example: 'ACCEPTED'
       description: Parameter value proposal status.

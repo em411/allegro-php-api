@@ -44,7 +44,7 @@ class ProductCategoryProposal implements AdditionalPropertiesInterface
     /**
      * Verification resolution type.
      *
-     * @var mixed|null
+     * @var string|null
      */
     protected $resolutionType;
 
@@ -113,7 +113,7 @@ class ProductCategoryProposal implements AdditionalPropertiesInterface
     /**
      * Verification resolution type.
      */
-    public function getResolutionType()
+    public function getResolutionType(): ?string
     {
         return $this->resolutionType;
     }
@@ -121,7 +121,7 @@ class ProductCategoryProposal implements AdditionalPropertiesInterface
     /**
      * Verification resolution type.
      */
-    public function setResolutionType($resolutionType): self
+    public function setResolutionType(?string $resolutionType): self
     {
         $this->initialized['resolutionType'] = true;
         $this->resolutionType = $resolutionType;
