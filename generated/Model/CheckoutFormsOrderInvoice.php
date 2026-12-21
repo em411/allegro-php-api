@@ -39,6 +39,12 @@ class CheckoutFormsOrderInvoice implements AdditionalPropertiesInterface
      * @var CheckoutFormsOrderInvoiceFile|null
      */
     protected $file;
+    /**
+     * Additional invoice file verification.
+     *
+     * @var CheckoutFormsOrderInvoiceFileVerification|null
+     */
+    protected $verification;
 
     public function isInitialized($property): bool
     {
@@ -97,8 +103,27 @@ class CheckoutFormsOrderInvoice implements AdditionalPropertiesInterface
         return $this;
     }
 
+    /**
+     * Additional invoice file verification.
+     */
+    public function getVerification(): ?CheckoutFormsOrderInvoiceFileVerification
+    {
+        return $this->verification;
+    }
+
+    /**
+     * Additional invoice file verification.
+     */
+    public function setVerification(?CheckoutFormsOrderInvoiceFileVerification $verification): self
+    {
+        $this->initialized['verification'] = true;
+        $this->verification = $verification;
+
+        return $this;
+    }
+
     public function definedProperties(): array
     {
-        return ['id' => ['id', 'getId', 'setId'], 'invoiceNumber' => ['invoiceNumber', 'getInvoiceNumber', 'setInvoiceNumber'], 'createdAt' => ['createdAt', 'getCreatedAt', 'setCreatedAt'], 'file' => ['file', 'getFile', 'setFile']];
+        return ['id' => ['id', 'getId', 'setId'], 'invoiceNumber' => ['invoiceNumber', 'getInvoiceNumber', 'setInvoiceNumber'], 'createdAt' => ['createdAt', 'getCreatedAt', 'setCreatedAt'], 'file' => ['file', 'getFile', 'setFile'], 'verification' => ['verification', 'getVerification', 'setVerification']];
     }
 }

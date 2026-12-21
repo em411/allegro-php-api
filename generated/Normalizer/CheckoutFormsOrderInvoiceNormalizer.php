@@ -92,6 +92,13 @@ class CheckoutFormsOrderInvoiceNormalizer implements DenormalizerInterface, Norm
             $object->setFile(null);
             unset($data['file']);
         }
+        if (\array_key_exists('verification', $data) && null !== $data['verification']) {
+            $object->setVerification($this->denormalizer->denormalize($data['verification'], \Em411\Allegro\Api\Model\CheckoutFormsOrderInvoiceFileVerification::class, 'json', $context));
+            unset($data['verification']);
+        } elseif (\array_key_exists('verification', $data) && null === $data['verification']) {
+            $object->setVerification(null);
+            unset($data['verification']);
+        }
         foreach ($data as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $object[$key] = $value;
@@ -115,6 +122,9 @@ class CheckoutFormsOrderInvoiceNormalizer implements DenormalizerInterface, Norm
         }
         if ($data->isInitialized('file') && null !== $data->getFile()) {
             $dataArray['file'] = null === $data->getFile() ? null : new \Em411\Allegro\Api\Runtime\JsonObject($this->normalizer->normalize($data->getFile(), 'json', $context));
+        }
+        if ($data->isInitialized('verification') && null !== $data->getVerification()) {
+            $dataArray['verification'] = null === $data->getVerification() ? null : new \Em411\Allegro\Api\Runtime\JsonObject($this->normalizer->normalize($data->getVerification(), 'json', $context));
         }
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {

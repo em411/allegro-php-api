@@ -2875,6 +2875,290 @@ paths:
       security:
         - bearer-token-for-user:
             - allegro:api:profile:read
+  /sale/sanctions:
+    get:
+      tags:
+        - Information about user
+      summary: "Get sanctions affecting your account"
+      description: >-
+        Use this resource to get information about sanctions affecting your account. The complete collection is
+        returned without pagination, sorted by imposedAt from newest to oldest.
+        A sanction may remain in this view after revocation, cancellation, or the end of its restriction
+        period while it has continuing effects, including effects on Sales Quality.
+        Entries moved to the panel's archive are not returned. INFO, REBUKE, and WARNING sanctions are
+        automatically moved to the archive after 30 days. This resource does not provide sanction history.
+        An empty sanctions array means that no sanctions qualify for this view, not that every account
+        operation is available.
+        <br/><br/>
+        A sanction and a restriction are different concepts. One sanction can impose several restrictions,
+        and several sanctions can impose the same restriction. Sanction details describe the reasons,
+        removal conditions, restrictions, and completed consequences disclosed to the seller.
+        Use GET /sale/restrictions to determine which disclosed restrictions are currently imposed;
+        restrictions associated with a retained revoked or cancelled sanction must not be interpreted
+        as still imposed by that sanction. Removing one sanction does not lift a restriction still
+        imposed by another sanction. Neither resource is a complete account-permissions or enforcement snapshot.
+        <br/><br/>
+        If a sanction is hidden in the panel by its visibility settings, this resource does not
+        disclose its reason and returns reason set to null. For further information, visit the
+        [Rules and Restrictions panel](https://salescenter.allegro.com/rules-and-restrictions)
+        and sign in to the account connected to your application.
+      operationId: getUserSanctions
+      parameters:
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Expected language of seller-facing messages. English is used when the header is omitted or a translation is unavailable.
+          example: pl-PL
+          schema:
+            type: string
+            format: BCP-47 language code
+            default: en-US
+            enum:
+              - en-US
+              - pl-PL
+              - uk-UA
+              - sk-SK
+              - cs-CZ
+              - hu-HU
+      responses:
+        '200':
+          description: The seller-visible sanctions affecting the authenticated user's account and included in the Rules and Restrictions panel's current view. An empty collection is returned when no sanctions qualify.
+          content:
+            application/vnd.allegro.public.v1+json:
+              schema:
+                $ref: '#/components/schemas/UserSanctionsResponse'
+              examples:
+                noSanctions:
+                  summary: No sanctions in the current view
+                  value:
+                    sanctions: []
+                overlappingRestrictions:
+                  summary: Two sanctions currently impose the same restriction
+                  value:
+                    sanctions:
+                      - id: '84aa79d0-13ee-5c0d-b5cb-27b0e91794ea'
+                        type: BLOCK
+                        status: ACTIVE
+                        imposedAt: '2026-11-03T10:00:00Z'
+                        endsAt: null
+                        reason:
+                          name: Outstanding fees
+                          description: You have overdue fees for Allegro services.
+                          violatedTerms: null
+                          removalConditions: Pay the outstanding fees.
+                        impact:
+                          restrictions:
+                            - code: POST_NEW_OFFERS_RESTRICTED
+                              description: You cannot list new sales offers on Allegro.
+                          enforcedActions: []
+                        remediationActions:
+                          - code: SETTLE_DEBT
+                            url: https://salescenter.allegro.com/settlements-with-allegro
+                        wasImposedAutomatically: true
+                        revokedAt: null
+                        cancelledAt: null
+                      - id: '79449fd7-c71d-5bec-85f4-a389ca263f18'
+                        type: BLOCK
+                        status: ACTIVE
+                        imposedAt: '2026-11-02T09:00:00Z'
+                        endsAt: '2026-11-09T09:00:00Z'
+                        reason:
+                          name: Offers that do not comply with the rules
+                          description: Your offers do not comply with Allegro rules.
+                          violatedTerms: null
+                          removalConditions: null
+                        impact:
+                          restrictions:
+                            - code: POST_NEW_OFFERS_RESTRICTED
+                              description: You cannot list new sales offers on Allegro.
+                            - code: OFFER_EDIT_RESTRICTED
+                              description: You cannot edit your active offers. Changes to prices, descriptions, and specifications are temporarily unavailable.
+                          enforcedActions:
+                            - code: STOP_OFFERS
+                              executedAt: '2026-11-02T09:00:05Z'
+                              description: All your offers have been stopped.
+                        remediationActions:
+                          - code: CONTACT_FORM
+                            url: https://allegro.pl/pomoc/kontakt
+                        wasImposedAutomatically: false
+                        revokedAt: null
+                        cancelledAt: null
+                revokedWithContinuingEffects:
+                  summary: A revoked sanction remains in the panel's current view
+                  value:
+                    sanctions:
+                      - id: '84aa79d0-13ee-5c0d-b5cb-27b0e91794ea'
+                        type: BLOCK
+                        status: ACTIVE
+                        imposedAt: '2026-11-03T10:00:00Z'
+                        endsAt: null
+                        reason:
+                          name: Outstanding fees
+                          description: You have overdue fees for Allegro services.
+                          violatedTerms: null
+                          removalConditions: Pay the outstanding fees.
+                        impact:
+                          restrictions:
+                            - code: POST_NEW_OFFERS_RESTRICTED
+                              description: You cannot list new sales offers on Allegro.
+                          enforcedActions: []
+                        remediationActions:
+                          - code: SETTLE_DEBT
+                            url: https://salescenter.allegro.com/settlements-with-allegro
+                        wasImposedAutomatically: true
+                        revokedAt: null
+                        cancelledAt: null
+                      - id: '79449fd7-c71d-5bec-85f4-a389ca263f18'
+                        type: BLOCK
+                        status: REVOKED
+                        imposedAt: '2026-11-02T09:00:00Z'
+                        endsAt: '2026-11-09T09:00:00Z'
+                        reason:
+                          name: Offers that do not comply with the rules
+                          description: Your offers do not comply with Allegro rules.
+                          violatedTerms: null
+                          removalConditions: null
+                        impact:
+                          restrictions:
+                            - code: POST_NEW_OFFERS_RESTRICTED
+                              description: You cannot list new sales offers on Allegro.
+                            - code: OFFER_EDIT_RESTRICTED
+                              description: You cannot edit your active offers. Changes to prices, descriptions, and specifications are temporarily unavailable.
+                          enforcedActions:
+                            - code: STOP_OFFERS
+                              executedAt: '2026-11-02T09:00:05Z'
+                              description: All your offers have been stopped.
+                        remediationActions: []
+                        wasImposedAutomatically: false
+                        revokedAt: '2026-11-04T08:00:00Z'
+                        cancelledAt: null
+                unavailableDetails:
+                  summary: Active blockade with no disclosed reason, remediation actions, or fixed end date
+                  value:
+                    sanctions:
+                      - id: '84aa79d0-13ee-5c0d-b5cb-27b0e91794ea'
+                        type: BLOCK
+                        status: ACTIVE
+                        imposedAt: '2026-11-03T10:00:00Z'
+                        endsAt: null
+                        reason: null
+                        impact:
+                          restrictions:
+                            - code: POST_NEW_OFFERS_RESTRICTED
+                              description: You cannot list new sales offers on Allegro.
+                          enforcedActions: []
+                        remediationActions: []
+                        wasImposedAutomatically: true
+                        revokedAt: null
+                        cancelledAt: null
+        '401':
+          $ref: '#/components/responses/SanctionsUnauthorized'
+        '403':
+          $ref: '#/components/responses/SanctionsForbidden'
+        '406':
+          $ref: '#/components/responses/SanctionsNotAcceptable'
+        '429':
+          $ref: '#/components/responses/SanctionsTooManyRequests'
+        '500':
+          $ref: '#/components/responses/SanctionsInternalServerError'
+        '503':
+          $ref: '#/components/responses/SanctionsServiceUnavailable'
+      security:
+        - bearer-token-for-user:
+            - allegro:api:profile:read
+  /sale/restrictions:
+    get:
+      tags:
+        - Information about user
+      summary: "Get the user's currently imposed restrictions"
+      description: >-
+        Use this resource to retrieve seller-visible restrictions currently imposed on the
+        authenticated user's account as a result of sanctions.
+        The complete disclosed collection is returned without pagination.
+        If no qualifying restrictions apply, the restrictions array is empty.
+        Each restriction contains a language-independent code, a localized description, and public
+        references to the active blockades currently imposing it, including blockades whose reason
+        is not disclosed in GET /sale/sanctions.
+        Each restriction code occurs only once, even when several sanctions impose it.
+        Revoking, cancelling, or expiring one sanction does not remove a restriction still imposed by another.
+        A sanction retained in the Rules and Restrictions panel because of continuing effects does not
+        by itself mean that its restrictions are still imposed.
+        <br/><br/>
+        New restriction codes may be introduced in the future. Accept unrecognized codes without
+        rejecting the response and use description to display them. Do not infer operational permissions
+        from the code or localized description. The absence of a restriction does not guarantee
+        that an operation is available; other conditions may prevent it.
+        This resource is not a complete account-permissions or enforcement snapshot.
+        It does not replace GET /sale/sanctions, which provides seller-facing reasons,
+        removal conditions, and remediation actions.
+        <br/><br/>
+        Separate calls to these resources can observe different moments; do not assume an atomic snapshot.
+      operationId: getUserRestrictions
+      parameters:
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Expected language of seller-facing messages. English is used when the header is omitted or a translation is unavailable.
+          example: pl-PL
+          schema:
+            type: string
+            format: BCP-47 language code
+            default: en-US
+            enum:
+              - en-US
+              - pl-PL
+              - uk-UA
+              - sk-SK
+              - cs-CZ
+              - hu-HU
+      responses:
+        '200':
+          description: The complete collection of currently imposed seller-visible restrictions, including an empty collection when none qualify.
+          content:
+            application/vnd.allegro.public.v1+json:
+              schema:
+                $ref: '#/components/schemas/UserRestrictionsResponse'
+              examples:
+                noRestrictions:
+                  summary: No qualifying restrictions, including after the last imposing sanction ends
+                  value:
+                    restrictions: []
+                overlappingRestrictions:
+                  summary: A restriction imposed by two sanctions is returned only once
+                  value:
+                    restrictions:
+                      - code: POST_NEW_OFFERS_RESTRICTED
+                        description: You cannot list new sales offers on Allegro.
+                        sanctions:
+                          - id: '84aa79d0-13ee-5c0d-b5cb-27b0e91794ea'
+                          - id: '79449fd7-c71d-5bec-85f4-a389ca263f18'
+                      - code: OFFER_EDIT_RESTRICTED
+                        description: You cannot edit your active offers. Changes to prices, descriptions, and specifications are temporarily unavailable.
+                        sanctions:
+                          - id: '79449fd7-c71d-5bec-85f4-a389ca263f18'
+                afterSanctionRemoval:
+                  summary: Revoking the second sanction leaves the first sanction's restriction
+                  value:
+                    restrictions:
+                      - code: POST_NEW_OFFERS_RESTRICTED
+                        description: You cannot list new sales offers on Allegro.
+                        sanctions:
+                          - id: '84aa79d0-13ee-5c0d-b5cb-27b0e91794ea'
+        '401':
+          $ref: '#/components/responses/SanctionsUnauthorized'
+        '403':
+          $ref: '#/components/responses/SanctionsForbidden'
+        '406':
+          $ref: '#/components/responses/SanctionsNotAcceptable'
+        '429':
+          $ref: '#/components/responses/SanctionsTooManyRequests'
+        '500':
+          $ref: '#/components/responses/SanctionsInternalServerError'
+        '503':
+          $ref: '#/components/responses/SanctionsServiceUnavailable'
+      security:
+        - bearer-token-for-user:
+            - allegro:api:profile:read
   /me:
     get:
       tags:
@@ -22527,6 +22811,43 @@ paths:
         - bearer-token-for-user:
             - allegro:api:sale:offers:write
 components:
+  responses:
+    SanctionsUnauthorized:
+      description: Missing, invalid, or expired OAuth Bearer token.
+      content:
+        application/vnd.allegro.public.v1+json:
+          schema:
+            $ref: '#/components/schemas/AuthError'
+    SanctionsForbidden:
+      description: The token has no user context, is application-only, or does not grant the required scope or access to the seller's information.
+      content:
+        application/vnd.allegro.public.v1+json:
+          schema:
+            $ref: '#/components/schemas/ErrorsHolder'
+    SanctionsNotAcceptable:
+      description: The requested response representation is not supported. Use application/vnd.allegro.public.v1+json.
+      content:
+        application/vnd.allegro.public.v1+json:
+          schema:
+            $ref: '#/components/schemas/ErrorsHolder'
+    SanctionsTooManyRequests:
+      description: The applicable request rate limit has been exceeded. Reduce polling frequency and retry with backoff.
+      content:
+        application/vnd.allegro.public.v1+json:
+          schema:
+            $ref: '#/components/schemas/ErrorsHolder'
+    SanctionsInternalServerError:
+      description: An unexpected error prevented the collection from being retrieved. Do not interpret this response as an empty collection.
+      content:
+        application/vnd.allegro.public.v1+json:
+          schema:
+            $ref: '#/components/schemas/ErrorsHolder'
+    SanctionsServiceUnavailable:
+      description: A backend is temporarily unavailable or a complete read could not be obtained. Retry with backoff; this is not an empty collection.
+      content:
+        application/vnd.allegro.public.v1+json:
+          schema:
+            $ref: '#/components/schemas/ErrorsHolder'
   securitySchemes:
     bearer-token-for-user:
       type: oauth2
@@ -22673,6 +22994,293 @@ components:
           schema:
             $ref: '#/components/schemas/OfferStatusQueryRequestDto'
   schemas:
+    UserSanctionsResponse:
+      type: object
+      required:
+        - sanctions
+      properties:
+        sanctions:
+          type: array
+          description: >-
+            Sanctions affecting the authenticated seller's account and eligible for the Rules and
+            Restrictions panel's current view, ordered by imposedAt descending. Includes
+            sanctions with continuing effects even when revoked or cancelled. Empty when none qualify;
+            never null. No pagination is applied.
+          items:
+            $ref: '#/components/schemas/SanctionResponse'
+    SanctionResponse:
+      type: object
+      description: >-
+        Seller-visible sanction details. A sanction is a decision that may involve several restrictions
+        and completed actions; it is not itself an aggregated restriction state.
+        Nullable details are null when unavailable or not eligible for disclosure.
+      required:
+        - id
+        - type
+        - status
+        - imposedAt
+        - endsAt
+        - reason
+        - impact
+        - remediationActions
+        - wasImposedAutomatically
+        - revokedAt
+        - cancelledAt
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: >-
+            Stable public identifier of this sanction, also used in restrictions[].sanctions[].id
+            in GET /sale/restrictions.
+          example: '84aa79d0-13ee-5c0d-b5cb-27b0e91794ea'
+        type:
+          $ref: '#/components/schemas/SanctionType'
+        status:
+          $ref: '#/components/schemas/SanctionStatus'
+        imposedAt:
+          type: string
+          format: date-time
+          description: Date and time the sanction was imposed, in ISO 8601 format.
+          example: '2026-11-03T10:00:00Z'
+        endsAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: >-
+            Scheduled end of the sanction's restriction period, in ISO 8601 format.
+            Null means that no fixed end date is specified.
+            A sanction may remain in the current view after this date if it has continuing effects.
+            Earlier revocation or cancellation is recorded separately.
+          example: null
+        reason:
+          $ref: '#/components/schemas/SanctionReasonResponse'
+        impact:
+          description: >-
+            Restrictions and completed consequences associated with this sanction.
+            This sanction-specific information is not the aggregated current restriction state of the account.
+          allOf:
+            - $ref: '#/components/schemas/SanctionImpactResponse'
+        remediationActions:
+          type: array
+          description: >-
+            Available seller remediation actions, ordered by priority. Always an array; empty
+            when no actions can be returned or the sanction has been revoked or cancelled.
+            These actions supplement reason.removalConditions.
+          items:
+            $ref: '#/components/schemas/RemediationActionResponse'
+        wasImposedAutomatically:
+          type: boolean
+          description: >-
+            Whether the sanction was imposed automatically rather than manually.
+            This does not disclose the triggering system, detection rules, or evidence.
+          example: true
+        revokedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: >-
+            Date and time the sanction was revoked, in ISO 8601 format.
+            Revocation ends the sanction without declaring the original decision incorrect.
+            Null when it has not been revoked or the timestamp is unavailable.
+          example: null
+        cancelledAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: >-
+            Date and time the sanction was cancelled as incorrectly imposed, in ISO 8601 format.
+            Null when it has not been cancelled or the timestamp is unavailable.
+          example: null
+    SanctionType:
+      type: string
+      description: >-
+        Kind of sanction: INFO provides information; REBUKE is a reprimand without functionality
+        restrictions; WARNING is a warning that may affect Sales Quality without imposing functionality
+        restrictions; BLOCK imposes functionality restrictions and may also affect Sales Quality.
+        Type alone does not identify which operations are restricted.
+      enum:
+        - INFO
+        - REBUKE
+        - WARNING
+        - BLOCK
+      example: BLOCK
+    SanctionStatus:
+      type: string
+      description: >-
+        Decision status, distinct from membership in the panel's current in-effect view.
+        ACTIVE means that the sanction has not been revoked or cancelled.
+        CANCELLED means that it was cancelled as incorrectly imposed; see cancelledAt.
+        REVOKED means that it was lifted without invalidating the original decision,
+        for example after removal conditions were met; see revokedAt.
+        A revoked or cancelled sanction can remain in this response while it has continuing effects.
+      enum:
+        - ACTIVE
+        - CANCELLED
+        - REVOKED
+      example: ACTIVE
+    SanctionReasonResponse:
+      type: object
+      nullable: true
+      description: >-
+        Localized reason approved for seller communication, consistent with Rules and Restrictions.
+        Null when unavailable or not disclosable.
+      required:
+        - name
+        - description
+        - violatedTerms
+        - removalConditions
+      properties:
+        name:
+          type: string
+          description: Seller-facing name of the reason.
+          example: Outstanding fees
+        description:
+          type: string
+          description: Seller-facing explanation of why the sanction was imposed.
+          example: You have overdue fees for Allegro services.
+        violatedTerms:
+          type: string
+          nullable: true
+          description: >-
+            Applicable regulatory, policy, or terms-and-conditions basis approved for disclosure.
+            Null when unavailable or not eligible for disclosure.
+          example: null
+        removalConditions:
+          type: string
+          nullable: true
+          description: >-
+            Seller-facing conditions and steps for lifting the sanction, disclosed according to
+            the same rules as in Rules and Restrictions.
+            Null when unavailable, not applicable, or not eligible for disclosure.
+          example: Pay the outstanding fees.
+    SanctionImpactResponse:
+      type: object
+      required:
+        - restrictions
+        - enforcedActions
+      properties:
+        restrictions:
+          type: array
+          description: >-
+            Seller-visible restrictions associated with this sanction, not the aggregated current
+            account state. They can still be described for a revoked or cancelled sanction retained
+            because of continuing effects. Use GET /sale/restrictions for currently imposed restrictions.
+            Empty when none are disclosed; never null.
+          items:
+            $ref: '#/components/schemas/SanctionRestrictionResponse'
+        enforcedActions:
+          type: array
+          description: >-
+            Seller-visible one-time consequences successfully completed when the sanction was imposed.
+            Pending, in-progress, failed, and undisclosed actions are not returned.
+            A completed action is not an ongoing restriction and is not necessarily undone
+            when a sanction is revoked. Empty when none qualify; never null.
+          items:
+            $ref: '#/components/schemas/SanctionEnforcedActionResponse'
+    SanctionRestrictionResponse:
+      type: object
+      required:
+        - code
+        - description
+      properties:
+        code:
+          type: string
+          description: >-
+            Language-independent restriction code. Examples include POST_NEW_OFFERS_RESTRICTED
+            (listing new offers) and OFFER_EDIT_RESTRICTED (editing offers).
+            The catalog is extensible; accept unknown codes.
+            Do not use this field as an authorization or operation-availability check.
+          example: POST_NEW_OFFERS_RESTRICTED
+        description:
+          type: string
+          description: >-
+            Localized explanation of the restriction's effect for display to the seller.
+            Do not programmatically identify restrictions by parsing this text.
+          example: You cannot list new sales offers on Allegro.
+    SanctionEnforcedActionResponse:
+      type: object
+      required:
+        - code
+        - executedAt
+        - description
+      properties:
+        code:
+          type: string
+          description: >-
+            Language-independent code of the completed consequence, for example STOP_OFFERS
+            for stopping offers. This is not a restriction code.
+            The catalog is extensible; accept unknown codes and display their descriptions.
+          example: STOP_OFFERS
+        executedAt:
+          type: string
+          format: date-time
+          description: Date and time the action completed successfully, in ISO 8601 format.
+          example: '2026-11-02T09:00:05Z'
+        description:
+          type: string
+          description: Localized seller-facing description of the completed consequence.
+          example: All your offers have been stopped.
+    RemediationActionResponse:
+      type: object
+      required:
+        - code
+        - url
+      properties:
+        code:
+          type: string
+          description: >-
+            Language-independent code of a seller remediation action. CONTACT_FORM directs the seller
+            to contact Allegro; SETTLE_DEBT directs the seller to pay outstanding fees.
+            SALES_QUALITY_PANEL directs the seller to the Sales Quality panel. The catalog is extensible;
+            accept unknown codes. A code is not an API operation to impose, revoke, or appeal a sanction.
+          example: SETTLE_DEBT
+        url:
+          type: string
+          format: uri
+          description: >-
+            Seller-facing URL where the action can be performed or further information obtained.
+            May depend on the requested language. Actions without an available URL are omitted.
+          example: https://salescenter.allegro.com/settlements-with-allegro
+    UserRestrictionsResponse:
+      type: object
+      required:
+        - restrictions
+      properties:
+        restrictions:
+          type: array
+          description: >-
+            All currently imposed seller-visible restrictions resulting from sanctions.
+            Each code occurs once, regardless of how many sanctions impose it.
+            Empty when no qualifying restrictions apply; never null. No pagination is applied.
+          items:
+            $ref: '#/components/schemas/UserRestrictionResponse'
+    UserRestrictionResponse:
+      allOf:
+        - $ref: '#/components/schemas/SanctionRestrictionResponse'
+        - type: object
+          required:
+            - sanctions
+          properties:
+            sanctions:
+              type: array
+              description: >-
+                Public references to the active blockades currently imposing this restriction.
+                Revoked, cancelled, or expired sanctions no longer imposing the restriction are not
+                referenced, even if they remain in the panel's current view because of other effects.
+                Never null.
+              items:
+                $ref: '#/components/schemas/SanctionReferenceResponse'
+    SanctionReferenceResponse:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Stable public sanction identifier, identical to SanctionResponse.id for the same sanction.
+          example: '84aa79d0-13ee-5c0d-b5cb-27b0e91794ea'
     BillingEntries:
       type: object
       properties:
@@ -31598,6 +32206,8 @@ components:
           example: '2021-01-07T15:50:00.000Z'
         file:
           $ref: '#/components/schemas/CheckoutFormsOrderInvoiceFile'
+        verification:
+          $ref: '#/components/schemas/CheckoutFormsOrderInvoiceFileVerification'
     CheckoutFormsOrderLink:
       type: object
       properties:
@@ -31623,8 +32233,6 @@ components:
           example: '2025-11-07T12:56:10.349Z'
         securityVerification:
           $ref: '#/components/schemas/CheckoutFormsOrderInvoiceFileSecurityVerification'
-        verification:
-          $ref: '#/components/schemas/CheckoutFormsOrderInvoiceFileVerification'
     CheckoutFormsOrderInvoiceFileSecurityVerification:
       type: object
       properties:

@@ -29,6 +29,28 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     use NormalizerAwareTrait;
     use ValidatorTrait;
     protected $normalizers = [
+        \Em411\Allegro\Api\Model\UserSanctionsResponse::class => UserSanctionsResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\SanctionResponse::class => SanctionResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\SanctionResponseImpact::class => SanctionResponseImpactNormalizer::class,
+
+        \Em411\Allegro\Api\Model\SanctionReasonResponse::class => SanctionReasonResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\SanctionImpactResponse::class => SanctionImpactResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\SanctionRestrictionResponse::class => SanctionRestrictionResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\SanctionEnforcedActionResponse::class => SanctionEnforcedActionResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\RemediationActionResponse::class => RemediationActionResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\UserRestrictionsResponse::class => UserRestrictionsResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\UserRestrictionResponse::class => UserRestrictionResponseNormalizer::class,
+
+        \Em411\Allegro\Api\Model\SanctionReferenceResponse::class => SanctionReferenceResponseNormalizer::class,
+
         \Em411\Allegro\Api\Model\BillingEntries::class => BillingEntriesNormalizer::class,
 
         \Em411\Allegro\Api\Model\BillingEntry::class => BillingEntryNormalizer::class,

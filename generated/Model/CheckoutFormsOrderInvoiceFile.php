@@ -35,12 +35,6 @@ class CheckoutFormsOrderInvoiceFile implements AdditionalPropertiesInterface
      * @var CheckoutFormsOrderInvoiceFileSecurityVerification|null
      */
     protected $securityVerification;
-    /**
-     * Additional invoice file verification.
-     *
-     * @var CheckoutFormsOrderInvoiceFileVerification|null
-     */
-    protected $verification;
 
     public function isInitialized($property): bool
     {
@@ -86,27 +80,8 @@ class CheckoutFormsOrderInvoiceFile implements AdditionalPropertiesInterface
         return $this;
     }
 
-    /**
-     * Additional invoice file verification.
-     */
-    public function getVerification(): ?CheckoutFormsOrderInvoiceFileVerification
-    {
-        return $this->verification;
-    }
-
-    /**
-     * Additional invoice file verification.
-     */
-    public function setVerification(?CheckoutFormsOrderInvoiceFileVerification $verification): self
-    {
-        $this->initialized['verification'] = true;
-        $this->verification = $verification;
-
-        return $this;
-    }
-
     public function definedProperties(): array
     {
-        return ['name' => ['name', 'getName', 'setName'], 'uploadedAt' => ['uploadedAt', 'getUploadedAt', 'setUploadedAt'], 'securityVerification' => ['securityVerification', 'getSecurityVerification', 'setSecurityVerification'], 'verification' => ['verification', 'getVerification', 'setVerification']];
+        return ['name' => ['name', 'getName', 'setName'], 'uploadedAt' => ['uploadedAt', 'getUploadedAt', 'setUploadedAt'], 'securityVerification' => ['securityVerification', 'getSecurityVerification', 'setSecurityVerification']];
     }
 }

@@ -624,6 +624,50 @@ class Client extends Runtime\Client\Client
     }
 
     /**
+     * Use this resource to get information about sanctions affecting your account. The complete collection is returned without pagination, sorted by imposedAt from newest to oldest. A sanction may remain in this view after revocation, cancellation, or the end of its restriction period while it has continuing effects, including effects on Sales Quality. Entries moved to the panel's archive are not returned. INFO, REBUKE, and WARNING sanctions are automatically moved to the archive after 30 days. This resource does not provide sanction history. An empty sanctions array means that no sanctions qualify for this view, not that every account operation is available. <br/><br/> A sanction and a restriction are different concepts. One sanction can impose several restrictions, and several sanctions can impose the same restriction. Sanction details describe the reasons, removal conditions, restrictions, and completed consequences disclosed to the seller. Use GET /sale/restrictions to determine which disclosed restrictions are currently imposed; restrictions associated with a retained revoked or cancelled sanction must not be interpreted as still imposed by that sanction. Removing one sanction does not lift a restriction still imposed by another sanction. Neither resource is a complete account-permissions or enforcement snapshot. <br/><br/> If a sanction is hidden in the panel by its visibility settings, this resource does not disclose its reason and returns reason set to null. For further information, visit the [Rules and Restrictions panel](https://salescenter.allegro.com/rules-and-restrictions) and sign in to the account connected to your application.
+     *
+     * @param array{
+     *    "Accept-Language"?: string, //Expected language of seller-facing messages. English is used when the header is omitted or a translation is unavailable.
+     * } $headerParameters
+     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     *
+     * @return ($fetch is 'object' ? Model\UserSanctionsResponse|null : \Psr\Http\Message\ResponseInterface)
+     *
+     * @throws Exception\GetUserSanctionsUnauthorizedException
+     * @throws Exception\GetUserSanctionsForbiddenException
+     * @throws Exception\GetUserSanctionsNotAcceptableException
+     * @throws Exception\GetUserSanctionsTooManyRequestsException
+     * @throws Exception\GetUserSanctionsInternalServerErrorException
+     * @throws Exception\GetUserSanctionsServiceUnavailableException
+     */
+    public function getUserSanctions(array $headerParameters = [], string $fetch = self::FETCH_OBJECT)
+    {
+        return $this->executeEndpoint(new Endpoint\GetUserSanctions($headerParameters), $fetch);
+    }
+
+    /**
+     * Use this resource to retrieve seller-visible restrictions currently imposed on the authenticated user's account as a result of sanctions. The complete disclosed collection is returned without pagination. If no qualifying restrictions apply, the restrictions array is empty. Each restriction contains a language-independent code, a localized description, and public references to the active blockades currently imposing it, including blockades whose reason is not disclosed in GET /sale/sanctions. Each restriction code occurs only once, even when several sanctions impose it. Revoking, cancelling, or expiring one sanction does not remove a restriction still imposed by another. A sanction retained in the Rules and Restrictions panel because of continuing effects does not by itself mean that its restrictions are still imposed. <br/><br/> New restriction codes may be introduced in the future. Accept unrecognized codes without rejecting the response and use description to display them. Do not infer operational permissions from the code or localized description. The absence of a restriction does not guarantee that an operation is available; other conditions may prevent it. This resource is not a complete account-permissions or enforcement snapshot. It does not replace GET /sale/sanctions, which provides seller-facing reasons, removal conditions, and remediation actions. <br/><br/> Separate calls to these resources can observe different moments; do not assume an atomic snapshot.
+     *
+     * @param array{
+     *    "Accept-Language"?: string, //Expected language of seller-facing messages. English is used when the header is omitted or a translation is unavailable.
+     * } $headerParameters
+     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     *
+     * @return ($fetch is 'object' ? Model\UserRestrictionsResponse|null : \Psr\Http\Message\ResponseInterface)
+     *
+     * @throws Exception\GetUserRestrictionsUnauthorizedException
+     * @throws Exception\GetUserRestrictionsForbiddenException
+     * @throws Exception\GetUserRestrictionsNotAcceptableException
+     * @throws Exception\GetUserRestrictionsTooManyRequestsException
+     * @throws Exception\GetUserRestrictionsInternalServerErrorException
+     * @throws Exception\GetUserRestrictionsServiceUnavailableException
+     */
+    public function getUserRestrictions(array $headerParameters = [], string $fetch = self::FETCH_OBJECT)
+    {
+        return $this->executeEndpoint(new Endpoint\GetUserRestrictions($headerParameters), $fetch);
+    }
+
+    /**
      * Use this resource when you need basic information about authenticated user. Read more: <a href="../../tutorials/jak-zarzadzac-kontem-danymi-uzytkownika-ZM9YAKgPgi2#informacje-o-uzytkowniku" target="_blank">PL</a> / <a href="../../tutorials/account-and-user-data-management-jn9vBjqjnsw#information-about-user" target="_blank">EN</a>.
      *
      * @param array{
