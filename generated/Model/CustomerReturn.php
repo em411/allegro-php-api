@@ -74,6 +74,12 @@ class CustomerReturn implements AdditionalPropertiesInterface
      */
     protected $parcels;
     /**
+     * Carrier information for the return delivery method selected by the buyer. It is not guaranteed to match the actual carrier of the parcels. If the buyer does not select a return delivery method, null is returned.
+     *
+     * @var CustomerReturnShipment|null
+     */
+    protected $shipment;
+    /**
      * @var CustomerReturnRejection|null
      */
     protected $rejection;
@@ -274,6 +280,25 @@ class CustomerReturn implements AdditionalPropertiesInterface
         return $this;
     }
 
+    /**
+     * Carrier information for the return delivery method selected by the buyer. It is not guaranteed to match the actual carrier of the parcels. If the buyer does not select a return delivery method, null is returned.
+     */
+    public function getShipment(): ?CustomerReturnShipment
+    {
+        return $this->shipment;
+    }
+
+    /**
+     * Carrier information for the return delivery method selected by the buyer. It is not guaranteed to match the actual carrier of the parcels. If the buyer does not select a return delivery method, null is returned.
+     */
+    public function setShipment(?CustomerReturnShipment $shipment): self
+    {
+        $this->initialized['shipment'] = true;
+        $this->shipment = $shipment;
+
+        return $this;
+    }
+
     public function getRejection(): ?CustomerReturnRejection
     {
         return $this->rejection;
@@ -349,6 +374,6 @@ class CustomerReturn implements AdditionalPropertiesInterface
 
     public function definedProperties(): array
     {
-        return ['id' => ['id', 'getId', 'setId'], 'isFulfillment' => ['isFulfillment', 'getIsFulfillment', 'setIsFulfillment'], 'createdAt' => ['createdAt', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updatedAt', 'getUpdatedAt', 'setUpdatedAt'], 'referenceNumber' => ['referenceNumber', 'getReferenceNumber', 'setReferenceNumber'], 'orderId' => ['orderId', 'getOrderId', 'setOrderId'], 'buyer' => ['buyer', 'getBuyer', 'setBuyer'], 'items' => ['items', 'getItems', 'setItems'], 'refund' => ['refund', 'getRefund', 'setRefund'], 'parcels' => ['parcels', 'getParcels', 'setParcels'], 'rejection' => ['rejection', 'getRejection', 'setRejection'], 'marketplaceId' => ['marketplaceId', 'getMarketplaceId', 'setMarketplaceId'], 'status' => ['status', 'getStatus', 'setStatus']];
+        return ['id' => ['id', 'getId', 'setId'], 'isFulfillment' => ['isFulfillment', 'getIsFulfillment', 'setIsFulfillment'], 'createdAt' => ['createdAt', 'getCreatedAt', 'setCreatedAt'], 'updatedAt' => ['updatedAt', 'getUpdatedAt', 'setUpdatedAt'], 'referenceNumber' => ['referenceNumber', 'getReferenceNumber', 'setReferenceNumber'], 'orderId' => ['orderId', 'getOrderId', 'setOrderId'], 'buyer' => ['buyer', 'getBuyer', 'setBuyer'], 'items' => ['items', 'getItems', 'setItems'], 'refund' => ['refund', 'getRefund', 'setRefund'], 'parcels' => ['parcels', 'getParcels', 'setParcels'], 'shipment' => ['shipment', 'getShipment', 'setShipment'], 'rejection' => ['rejection', 'getRejection', 'setRejection'], 'marketplaceId' => ['marketplaceId', 'getMarketplaceId', 'setMarketplaceId'], 'status' => ['status', 'getStatus', 'setStatus']];
     }
 }

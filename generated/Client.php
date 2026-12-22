@@ -1997,6 +1997,29 @@ class Client extends Runtime\Client\Client
     }
 
     /**
+     * Use this resource to delete a responsible person from your seller account. If the responsible person is assigned to any offer, the request is rejected and the responsible person is not deleted. Read more: <a href="../../tutorials/jak-zarzadzac-kontem-danymi-uzytkownika-ZM9YAKgPgi2#osoba-odpowiedzialna-za-zgodnosc-produktu-z-przepisami-unijnymi" target="_blank">PL</a> / <a href="../../tutorials/account-and-user-data-management-jn9vBjqjnsw#responsible-persons-for-the-compliance-of-the-product-with-eu-regulations" target="_blank">EN</a>.
+     *
+     * @param string $id responsible person ID
+     * @param array{
+     *    "Accept": string, //Acceptable representation of the response.
+     *    "Accept-Language"?: string, //Expected language of messages.
+     * } $headerParameters
+     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     *
+     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     *
+     * @throws Exception\ResponsiblePersonDELETEUnauthorizedException
+     * @throws Exception\ResponsiblePersonDELETEForbiddenException
+     * @throws Exception\ResponsiblePersonDELETENotFoundException
+     * @throws Exception\ResponsiblePersonDELETEConflictException
+     * @throws Exception\ResponsiblePersonDELETEUnprocessableEntityException
+     */
+    public function responsiblePersonDELETE(string $id, array $headerParameters = [], string $fetch = self::FETCH_OBJECT)
+    {
+        return $this->executeEndpoint(new Endpoint\ResponsiblePersonDELETE($id, $headerParameters), $fetch);
+    }
+
+    /**
      * Use this resource to get a responsible person for the compliance of the product with EU regulations. Read more: <a href="../../tutorials/jak-zarzadzac-kontem-danymi-uzytkownika-ZM9YAKgPgi2#jak-pobrac-dane-wybranej-osoby-odpowiedzialnej" target="_blank">PL</a> / <a href="../../tutorials/account-and-user-data-management-jn9vBjqjnsw#how-to-retrieve-details-of-selected-responsible-person" target="_blank">EN</a>.
      *
      * @param string $id responsible person ID

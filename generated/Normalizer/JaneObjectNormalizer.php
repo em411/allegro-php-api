@@ -139,6 +139,8 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
 
         \Em411\Allegro\Api\Model\CustomerReturn::class => CustomerReturnNormalizer::class,
 
+        \Em411\Allegro\Api\Model\CustomerReturnShipment::class => CustomerReturnShipmentNormalizer::class,
+
         \Em411\Allegro\Api\Model\CustomerReturnRejection::class => CustomerReturnRejectionNormalizer::class,
 
         \Em411\Allegro\Api\Model\CustomerReturnBuyer::class => CustomerReturnBuyerNormalizer::class,

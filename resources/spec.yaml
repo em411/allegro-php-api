@@ -8771,6 +8771,79 @@ paths:
             schema:
               $ref: '#/components/schemas/UpdateResponsiblePersonRequest'
         required: true
+    delete:
+      tags:
+        - Responsible persons
+      summary: "Delete responsible person"
+      description:
+        'Use this resource to delete a responsible person from your seller account. If the responsible person is assigned to any offer, the request is rejected and the responsible person is not deleted. Read more: <a href="../../tutorials/jak-zarzadzac-kontem-danymi-uzytkownika-ZM9YAKgPgi2#osoba-odpowiedzialna-za-zgodnosc-produktu-z-przepisami-unijnymi" target="_blank">PL</a> / <a href="../../tutorials/account-and-user-data-management-jn9vBjqjnsw#responsible-persons-for-the-compliance-of-the-product-with-eu-regulations" target="_blank">EN</a>.'
+      operationId: responsiblePersonDELETE
+      parameters:
+        - name: id
+          in: path
+          description: Responsible person ID.
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: Accept
+          in: header
+          description: Acceptable representation of the response.
+          required: true
+          example: "application/vnd.allegro.public.v1+json"
+          schema:
+            type: string
+        - name: Accept-Language
+          in: header
+          required: false
+          description: Expected language of messages.
+          example: pl-PL
+          schema:
+            type: string
+            format: BCP-47 language code
+            enum:
+              - en-US
+              - pl-PL
+              - uk-UA
+              - sk-SK
+              - cs-CZ
+              - hu-HU
+      security:
+        - bearer-token-for-user:
+            - allegro:api:sale:settings:write
+      responses:
+        '204':
+          description: Responsible person successfully deleted.
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthError'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorsHolder'
+        '404':
+          description: Not Found. The responsible person does not exist or was not created by you.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorsHolder'
+        '409':
+          description: Conflict. The responsible person is still assigned to an offer (`RESPONSIBLE_PERSON_IN_USE`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorsHolder'
+        '422':
+          description: Unprocessable Entity. The ID is not a valid UUID (`INVALID_UUID`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorsHolder'
   /sale/responsible-producers:
     get:
       tags:
@@ -24026,6 +24099,30 @@ components:
           description: List of returned parcels.
           items:
             $ref: '#/components/schemas/CustomerReturnReturnParcel'
+        shipment:
+          type: object
+          nullable: true
+          description: >-
+            Carrier information for the return delivery method selected by the buyer.
+            It is not guaranteed to match the actual carrier of the parcels.
+            If the buyer does not select a return delivery method, null is returned.
+          properties:
+            carrierId:
+              type: string
+              description: Carrier ID for the return delivery method. `UNKNOWN` indicates that the buyer arranged their own return shipment.
+              enum:
+                - UNKNOWN
+                - INPOST
+                - POCZTA_POLSKA
+                - DPD
+                - ALLEGRO
+                - DHL
+                - PPL
+                - GLS
+                - UPS
+                - SUUS
+          example:
+            carrierId: ALLEGRO
         rejection:
           $ref: '#/components/schemas/CustomerReturnRejection'
         marketplaceId:

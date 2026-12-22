@@ -157,6 +157,13 @@ class CustomerReturnNormalizer implements DenormalizerInterface, NormalizerInter
             $object->setParcels(null);
             unset($data['parcels']);
         }
+        if (\array_key_exists('shipment', $data) && null !== $data['shipment']) {
+            $object->setShipment($this->denormalizer->denormalize($data['shipment'], \Em411\Allegro\Api\Model\CustomerReturnShipment::class, 'json', $context));
+            unset($data['shipment']);
+        } elseif (\array_key_exists('shipment', $data) && null === $data['shipment']) {
+            $object->setShipment(null);
+            unset($data['shipment']);
+        }
         if (\array_key_exists('rejection', $data) && null !== $data['rejection']) {
             $object->setRejection($this->denormalizer->denormalize($data['rejection'], \Em411\Allegro\Api\Model\CustomerReturnRejection::class, 'json', $context));
             unset($data['rejection']);
@@ -227,6 +234,9 @@ class CustomerReturnNormalizer implements DenormalizerInterface, NormalizerInter
                 $values_1[] = null === $value_1 ? null : new \Em411\Allegro\Api\Runtime\JsonObject($this->normalizer->normalize($value_1, 'json', $context));
             }
             $dataArray['parcels'] = $values_1;
+        }
+        if ($data->isInitialized('shipment') && null !== $data->getShipment()) {
+            $dataArray['shipment'] = null === $data->getShipment() ? null : new \Em411\Allegro\Api\Runtime\JsonObject($this->normalizer->normalize($data->getShipment(), 'json', $context));
         }
         if ($data->isInitialized('rejection') && null !== $data->getRejection()) {
             $dataArray['rejection'] = null === $data->getRejection() ? null : new \Em411\Allegro\Api\Runtime\JsonObject($this->normalizer->normalize($data->getRejection(), 'json', $context));
